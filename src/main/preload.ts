@@ -1,6 +1,12 @@
-import { contextBridge } from 'electron';
+import { contextBridge, ipcRenderer } from 'electron';
 
 contextBridge.exposeInMainWorld('grokWork', {
-  version: '0.1.0',
-  // TODO: expose safe IPC methods for Host / ACP
+  auth: {
+    status: () => ipcRenderer.invoke('auth:status'),
+    login: () => ipcRenderer.invoke('auth:login'),
+    logout: () => ipcRenderer.invoke('auth:logout'),
+  },
+  session: {
+    new: () => ipcRenderer.invoke('session:new'),
+  },
 });
