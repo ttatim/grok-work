@@ -11,11 +11,11 @@ export class GrokWorkHost {
   }
 
   async start() {
-    ensureDataDirs();
+    await ensureDataDirs();
     const agent = resolveAgentBinary();
     console.log('Agent resolved:', agent);
 
-    if (!(await isAuthenticated())) {
+    if (!(await isAuthenticated()).authenticated) {
       console.log('Not authenticated — starting official OAuth flow');
       await startGrokWebLogin();
     }
