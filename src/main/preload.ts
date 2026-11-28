@@ -9,4 +9,9 @@ contextBridge.exposeInMainWorld('grokWork', {
   session: {
     new: () => ipcRenderer.invoke('session:new'),
   },
+  projects: {
+    list: () => ipcRenderer.invoke('projects:list'),
+    add: () => ipcRenderer.invoke('projects:add'),
+    remove: (id: string) => ipcRenderer.invoke('projects:remove', id),
+  },
 });
