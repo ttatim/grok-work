@@ -3,14 +3,24 @@
 
 import path from 'path';
 import os from 'os';
+import fs from 'fs';
 
 export interface ResolveResult {
   path: string;
   source: 'override' | 'bundled' | 'path' | 'not-found';
 }
 
+function isExecutable(filePath: string): boolean {
+  try {
+    fs.accessSync(filePath, fs.constants.X_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function resolveAgentBinary(override?: string): ResolveResult {
-  if (override) {
+  if (override && isExecutable(override)) {
     return { path: override, source: 'override' };
   }
 
@@ -21,6 +31,11 @@ export function resolveAgentBinary(override?: string): ResolveResult {
     path.join(home, '.grok', 'bin', process.platform === 'win32' ? 'grok.exe' : 'grok'),
   ];
 
-  // TODO: check which exists and is executable
-  return { path: candidates[0], source: 'bundled' };
+  for (const candidate of candidates) {
+    if (isExecutable(candidate)) {
+      return { path: candidate, source: 'bundled' };
+    }
+  }
+
+  return { path: candidates[0], source: 'not-found' };
 }
