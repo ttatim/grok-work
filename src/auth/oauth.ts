@@ -1,18 +1,32 @@
-// Official Grok Web / CLI OAuth flow skeleton
-// No fixed credentials. User authenticates in browser.
+import { shell } from 'electron';
+import { PATHS } from '../host/paths';
+import fs from 'fs/promises';
 
-export async function startGrokWebLogin(): Promise<void> {
-  // TODO: open browser to auth.x.ai / grok.com OAuth
-  // Handle loopback callback or device code
-  // Store token securely in ~/.grok-work/auth
-  console.log('Starting official Grok Web OAuth login...');
+export interface AuthStatus {
+  authenticated: boolean;
+  user?: string;
 }
 
-export async function isAuthenticated(): Promise<boolean> {
-  // TODO: check local session token
-  return false;
+export async function startGrokWebLogin(): Promise<void> {
+  // Official Grok / xAI OAuth entry point
+  const authUrl = 'https://auth.x.ai/oauth2/authorize?client_id=grok&response_type=code&scope=openid%20profile%20email%20offline_access&redirect_uri=http://127.0.0.1/callback';
+  await shell.openExternal(authUrl);
+  console.log('Opened official Grok Web login in browser');
+  // TODO: start local callback server or device flow to capture the code
+}
+
+export async function isAuthenticated(): Promise<AuthStatus> {
+  try {
+    const raw = await fs.readFile(PATHS.auth, 'utf-8');
+    const data = JSON.parse(raw);
+    return { authenticated: !!data.access_token, user: data.user };
+  } catch {
+    return { authenticated: false };
+  }
 }
 
 export async function logout(): Promise<void> {
-  // TODO: clear local auth and revoke if possible
+  try {
+    await fs.unlink(PATHS.auth);
+  } catch {}
 }
