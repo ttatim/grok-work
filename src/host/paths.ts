@@ -1,5 +1,6 @@
 import path from 'path';
 import os from 'os';
+import fs from 'fs/promises';
 
 export const DATA_DIR = path.join(os.homedir(), '.grok-work');
 
@@ -13,7 +14,15 @@ export const PATHS = {
   logs: path.join(DATA_DIR, 'desktop', 'logs'),
 };
 
-export function ensureDataDirs() {
-  // TODO: create directories if they don't exist
-  console.log('Data directories will be under:', DATA_DIR);
+export async function ensureDataDirs(): Promise<void> {
+  const dirs = [
+    PATHS.data,
+    PATHS.sessions,
+    PATHS.desktop,
+    PATHS.logs,
+  ];
+  for (const dir of dirs) {
+    await fs.mkdir(dir, { recursive: true });
+  }
+  console.log('Data directories ready under:', DATA_DIR);
 }
