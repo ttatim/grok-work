@@ -1,24 +1,29 @@
-// Host service skeleton — adapted from Grok-Desktop architecture
-// Responsible for: agent process lifecycle, ACP communication, session management
-
-export interface HostConfig {
-  dataDir: string; // ~/.grok-work
-  agentBinary?: string;
-}
+import { resolveAgentBinary } from './resolve-agent';
+import { PATHS, ensureDataDirs } from './paths';
+import { AcpClient } from './acp-client';
+import { startGrokWebLogin, isAuthenticated } from '../auth/oauth';
 
 export class GrokWorkHost {
-  constructor(private config: HostConfig) {}
+  private acp: AcpClient;
+
+  constructor() {
+    this.acp = new AcpClient();
+  }
 
   async start() {
-    // TODO: resolve agent binary, start ACP client, manage sessions
-    console.log('GrokWorkHost starting with data dir:', this.config.dataDir);
+    ensureDataDirs();
+    const agent = resolveAgentBinary();
+    console.log('Agent resolved:', agent);
+
+    if (!(await isAuthenticated())) {
+      console.log('Not authenticated — starting official OAuth flow');
+      await startGrokWebLogin();
+    }
+
+    await this.acp.connect(agent.path);
   }
 
-  async attachSession(sessionId: string) {
-    // TODO: spawn or attach to grok agent stdio via ACP
-  }
-
-  async handleOAuthLogin() {
-    // TODO: trigger browser OAuth flow (same as Grok Web / CLI)
+  async newSession() {
+    return this.acp.newSession();
   }
 }

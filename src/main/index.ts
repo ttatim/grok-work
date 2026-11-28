@@ -1,7 +1,13 @@
 import { app, BrowserWindow } from 'electron';
 import path from 'path';
+import { GrokWorkHost } from '../host';
 
-function createWindow() {
+let host: GrokWorkHost;
+
+async function createWindow() {
+  host = new GrokWorkHost();
+  await host.start();
+
   const win = new BrowserWindow({
     width: 1400,
     height: 900,
@@ -12,8 +18,7 @@ function createWindow() {
     },
   });
 
-  // TODO: load renderer
-  win.loadURL('data:text/html,<h1>Grok Work — Inicializando</h1><p>Login oficial OAuth e adaptação do Grok-Desktop em andamento.</p>');
+  win.loadURL('data:text/html,<h1>Grok Work</h1><p>Host iniciado. Login OAuth e ACP em progresso.</p>');
 }
 
 app.whenReady().then(createWindow);
