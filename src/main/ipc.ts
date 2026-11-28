@@ -1,18 +1,23 @@
 import { ipcMain } from 'electron';
 import { GrokWorkHost } from '../host';
+import { isAuthenticated, startGrokWebLogin, logout } from '../auth/oauth';
 
 export function registerIpcHandlers(host: GrokWorkHost) {
   ipcMain.handle('auth:status', async () => {
-    // TODO: return real auth status
-    return { authenticated: false };
+    return await isAuthenticated();
   });
 
   ipcMain.handle('auth:login', async () => {
-    // TODO: trigger OAuth
+    await startGrokWebLogin();
+    return { success: true };
+  });
+
+  ipcMain.handle('auth:logout', async () => {
+    await logout();
     return { success: true };
   });
 
   ipcMain.handle('session:new', async () => {
-    return host.newSession();
+    return await host.newSession();
   });
 }
