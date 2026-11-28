@@ -4,25 +4,20 @@
 
 ## Concluído
 
-- Fundação do repositório e estrutura de pastas
-- Esqueleto Electron (main + preload)
-- Host service com:
-  - Resolução de binário do agent
-  - Isolamento de dados em `~/.grok-work`
-  - Cliente ACP skeleton
-- Layout básico de três colunas
-- Módulo de autenticação OAuth skeleton
-- Pastas de release (macos / windows / ipad)
-- Integração do Host no startup do app
+- Fundação e estrutura
+- Host service com resolução de agent, paths e ACP skeleton
+- Layout de três colunas
+- Fluxo OAuth oficial (abertura + callback local + troca de tokens)
+- IPC seguro entre renderer e Host
+- Pastas de release
+- Criação real de diretórios de dados
 
-## Próximos passos recomendados
+## Decisão atual
 
-1. Implementar o fluxo real de OAuth (abertura do navegador + callback)
-2. Conectar a interface React ao Host via IPC seguro
-3. Adicionar gerenciamento de projetos e sessões
-4. Preparar builds reais (electron-builder)
-5. Revisar e otimizar consumo de recursos
+Problemas funcionais conhecidos serão deixados para uma **fase de correção final**, imediatamente antes da geração dos instaladores.
 
-## Repositório
+Ver lista completa em `docs/KNOWN_ISSUES.md`.
 
-https://github.com/ttatim/grok-work
+## Próximo foco
+
+Continuar evoluindo funcionalidades (projetos, sessões, interface) e, quando estiver pronto para builds, executar a correção dos issues listados.
