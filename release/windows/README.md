@@ -1,9 +1,27 @@
 # Instaladores Windows
 
-Pasta para instaladores NSIS (.exe).
+## Build experimental para Windows 7
 
-## Observações
+A branch `win7-experimental` contém a configuração com Electron 11 (compatível com Windows 7).
 
-- Recomendado: Windows 10 ou superior
-- Windows 7 não é suportado de forma estável por Electron moderno
-- Build: `npm run dist:win`
+### Como gerar o instalador
+
+1. Faça checkout da branch:
+   ```bash
+   git checkout win7-experimental
+   ```
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+3. Gere o build:
+   ```bash
+   npm run dist:win
+   ```
+4. O instalador `.exe` será criado em `release/win7/`.
+
+### Alternativa via GitHub Actions
+
+Existe um workflow em `.github/workflows/win7-build.yml` que pode ser executado manualmente na branch `win7-experimental`. O artefato gerado pode ser baixado e colocado aqui.
+
+**Aviso:** Este build é apenas para teste. Electron 11 não recebe mais atualizações de segurança.
